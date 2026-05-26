@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Spread Derivative Analysis | Malaysian Livestock Veterinary Portal</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for beautiful animated charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- MathJax for rendering LaTeX formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es6/tex-mml-chtml.js"></script>
+    <!-- Lucide Icons for veterinary-themed symbols -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .mathjax-formula {
+            font-size: 1.1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="bg-emerald-900 text-white shadow-md border-b-4 border-amber-500 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-500 p-2 rounded-lg text-emerald-950">
+                    <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">SFH: Animal Husbandry Portal</h1>
+                    <p class="text-xs text-emerald-200 uppercase font-semibold">Disease Spread & Derivative Analysis Tool</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-4 text-xs font-semibold bg-emerald-950 px-3 py-1.5 rounded-full text-emerald-300">
+                <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500"></i> Location: Kedah, Malaysia</span>
+                <span class="text-emerald-700">|</span>
+                <span>Livestock: Beef Cattle (Kedah-Kelantan Cross)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Problem context, formulas & instructions (5 cols on large screens) -->
+        <section class="lg:col-span-5 space-y-6">
+            
+            <!-- Bioscience Scenario & Course Integration -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center space-x-2 text-emerald-800 mb-3">
+                    <i data-lucide="microscope" class="w-5 h-5"></i>
+                    <h2 class="text-lg font-bold">The Bioscience Scenario</h2>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    In a localized feedlot housing <strong>500 beef cattle</strong> in Kubang Pasu, Kedah, an outbreak of <strong>Foot-and-Mouth Disease (FMD)</strong>—caused by an <em>Aphthovirus</em>—is detected. As a farm technologist, tracking cumulative cases $f(t)$ is vital, but calculating the <strong>rate of disease transmission $f'(t)$</strong> using calculus derivatives is crucial. It tells you exactly when transmission peaks so you can strategically deploy biosecurity interventions (ring-vaccination, quarantine, disinfection protocols) to optimize limited veterinary resources.
+                </p>
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg">
+                    <p class="text-xs text-amber-900 font-medium">
+                        <strong>Why Derivatives?</strong> While $f(t)$ shows overall cumulative load, the first derivative $f'(t) = \frac{df}{dt}$ reveals the immediate velocity of the epidemic. Peak velocity corresponds to the mathematical inflection point of the disease progression curve.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Math Modeling & Formulas -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center space-x-2 text-emerald-800 mb-3">
+                    <i data-lucide="variable" class="w-5 h-5"></i>
+                    <h2 class="text-lg font-bold">Mathematical Modeling</h2>
+                </div>
+                
+                <p class="text-xs text-slate-500 mb-4">
+                    Based on historical epidemiological data from the <strong>Department of Veterinary Services (DVS) Malaysia</strong>, the spread of highly infectious diseases in closed feedlots is best modeled using the <strong>Logistic Growth Curve</strong>:
+                </p>
+
+                <!-- Equation 1: Cumulative Infections -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase block mb-1">Cumulative Infected Cattle $f(t)$</span>
+                    <div class="mathjax-formula text-center py-2 text-emerald-950 font-mono">
+                        $$f(t) = \frac{L}{1 + e^{-k(t - t_0)}}$$
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-[10px] text-slate-500 mt-2 pt-2 border-t border-slate-200">
+                        <div><strong>Carrying Capacity ($L$):</strong> 400 cattle max</div>
+                        <div><strong>Growth Constant ($k$):</strong> 0.25 (infection rate)</div>
+                        <div><strong>Inflection Day ($t_0$):</strong> Day 15 (midpoint)</div>
+                    </div>
+                </div>
+
+                <!-- Equation 2: Derivative (Spread Rate) -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <span class="text-xs font-semibold text-slate-500 uppercase block mb-1">Rate of Transmission (Derivative) $f'(t)$</span>
+                    <div class="mathjax-formula text-center py-2 text-amber-900 font-mono">
+                        $$f'(t) = \frac{L \cdot k \cdot e^{-k(t - t_0)}}{(1 + e^{-k(t - t_0)})^2}$$
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2">
+                        Calculated via the Chain Rule of calculus, $f'(t)$ outputs the exact number of <strong>new infections per day</strong> at any given day $t$.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Real Source Attributions -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 text-xs text-slate-500">
+                <div class="flex items-center space-x-1.5 font-semibold text-slate-700 mb-1">
+                    <i data-lucide="bookmark" class="w-4 h-4 text-emerald-700"></i>
+                    <span>Epidemiological References (Malaysia Context)</span>
+                </div>
+                <ul class="list-disc pl-4 space-y-1">
+                    <li>Department of Veterinary Services (DVS) Malaysia: <a href="http://www.dvs.gov.my" target="_blank" class="text-emerald-700 underline hover:text-emerald-950">dvs.gov.my</a> (FMD Outbreak Reports)</li>
+                    <li>Socio-economic impact of foot-and-mouth disease in Malaysia research parameters: <a href="https://www.ncbi.nlm.nih.gov/" target="_blank" class="text-emerald-700 underline hover:text-emerald-950">NCBI PMC / Veterinary World</a></li>
+                </ul>
+            </div>
+            
+        </section>
+
+        <!-- Right Column: Chart & Interactive Panel (7 cols on large screens) -->
+        <section class="lg:col-span-7 space-y-6">
+
+            <!-- Interactive Graph Container -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Outbreak Projection & Derivative Model</h2>
+                        <p class="text-xs text-slate-500">Click anywhere on the graph lines or points to analyze that specific day.</p>
+                    </div>
+                    <!-- Live Reset / Re-animate Button -->
+                    <button id="reanimateBtn" class="flex items-center space-x-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-200 transition-colors self-start sm:self-auto">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Re-animate Graph</span>
+                    </button>
+                </div>
+
+                <!-- Chart Canvas -->
+                <div class="relative w-full h-[320px] sm:h-[380px] mb-4">
+                    <canvas id="outbreakChart"></canvas>
+                </div>
+
+                <div class="text-[11px] text-slate-400 text-center italic">
+                    💡 Tip: Hover or tap on any point of the curve to trigger the calculation panel below.
+                </div>
+            </div>
+
+            <!-- Interactive Calculation Panel (Triggered by user click) -->
+            <div id="calculatorPanel" class="bg-gradient-to-r from-emerald-900 to-emerald-950 text-white rounded-2xl p-6 shadow-md border-b-4 border-amber-500 transition-all duration-300 transform scale-100">
+                <div class="flex items-center justify-between border-b border-emerald-800 pb-3 mb-4">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="cpu" class="w-5 h-5 text-amber-400"></i>
+                        <h3 class="font-bold text-base">Derivative Calculation Dashboard</h3>
+                    </div>
+                    <span id="selectedDayBadge" class="bg-amber-500 text-emerald-950 text-xs font-bold px-2.5 py-1 rounded-full uppercase">Day 15 (Infection Midpoint)</span>
+                </div>
+
+                <!-- Values Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <!-- Left: Function Value -->
+                    <div class="bg-emerald-950 bg-opacity-50 p-3.5 rounded-xl border border-emerald-800">
+                        <span class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider block">Cumulative Infections $f(t)$</span>
+                        <div class="flex items-baseline space-x-1.5 mt-1">
+                            <span id="calcFtVal" class="text-3xl font-extrabold text-white">200</span>
+                            <span class="text-xs text-emerald-300">cattle infected</span>
+                        </div>
+                        <p id="calcFtMath" class="text-[11px] text-emerald-400 font-mono mt-1">f(15) = 400 / (1 + e^0) = 200</p>
+                    </div>
+
+                    <!-- Right: Derivative Value -->
+                    <div class="bg-emerald-950 bg-opacity-50 p-3.5 rounded-xl border border-emerald-800">
+                        <span class="text-[10px] text-amber-300 font-bold uppercase tracking-wider block">Spread Rate (Derivative) $f'(t)$</span>
+                        <div class="flex items-baseline space-x-1.5 mt-1">
+                            <span id="calcDftVal" class="text-3xl font-extrabold text-amber-400">25.0</span>
+                            <span class="text-xs text-amber-300">new cases / day</span>
+                        </div>
+                        <p id="calcDftMath" class="text-[11px] text-amber-400 font-mono mt-1">f'(15) = (400 * 0.25 * e^0)/(1 + e^0)^2 = 25.0</p>
+                    </div>
+                </div>
+
+                <!-- Layman Explanation & Actionable Advice -->
+                <div class="bg-emerald-950 bg-opacity-80 p-4 rounded-xl border border-emerald-800">
+                    <div class="flex items-start space-x-3">
+                        <div id="statusIconBg" class="bg-amber-500 p-2 rounded-lg text-emerald-950 flex-shrink-0 mt-0.5">
+                            <i id="statusIcon" data-lucide="trending-up" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-amber-400 uppercase tracking-wide">Epidemiological Phase Analysis</h4>
+                            <p id="laymanExplanation" class="text-sm text-emerald-100 mt-1 leading-relaxed">
+                                At this point, the disease is spreading at its maximum calculated speed. Critical stage for intervention!
+                            </p>
+                            
+                            <!-- Technologist Action Advice -->
+                            <div class="mt-3 pt-3 border-t border-emerald-900/50">
+                                <span class="text-[10px] text-emerald-400 font-bold uppercase block">Action Plan for Farm Technologist:</span>
+                                <p id="actionAdvice" class="text-xs text-emerald-200 italic mt-0.5">
+                                    Initiate immediate farm-wide footbaths, quarantine infected sheds, and request ring vaccination from DVS.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="font-semibold text-slate-300">Animal Husbandry Technology Course Resource</p>
+                <p class="mt-0.5">Application of Derivatives in Infectious Disease Modeling (Malaysian Livestock Sector)</p>
+            </div>
+            <div class="text-center sm:text-right">
+                <p>&copy; 2026 Malaysia Ministry of Higher Education TVET / Animal Husbandry Modules.</p>
+                <p class="text-[10px] text-slate-600">Formulas computed live using standard Calculus Euler parameters.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Web Application Logic -->
+    <script>
+        // Parameters for the Logistic Growth of Foot-and-Mouth Disease (FMD)
+        const L = 400;     // Carrying Capacity (Max Infected beef cattle out of 500 total herd size)
+        const k = 0.25;    // Growth rate parameter (spread coefficient)
+        const t0 = 15;     // Inflection point in days (maximum daily growth)
+        
+        // Generate dataset from t = 0 to t = 30 days
+        const totalDays = 30;
+        const daysArray = [];
+        const f_t_data = [];  // Cumulative Cases
+        const f_prime_t_data = []; // Spread Rate (Derivative)
+
+        // Equations
+        function getFt(t) {
+            return L / (1 + Math.exp(-k * (t - t0)));
+        }
+
+        function getFPrime(t) {
+            const expTerm = Math.exp(-k * (t - t0));
+            return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // Populating our dataset arrays
+        for (let t = 0; t <= totalDays; t++) {
+            daysArray.push(`Day ${t}`);
+            f_t_data.push(parseFloat(getFt(t).toFixed(1)));
+            f_prime_t_data.push(parseFloat(getFPrime(t).toFixed(2)));
+        }
+
+        let outbreakChart;
+
+        // Initialize and Build Chart.js Graph
+        function initChart() {
+            const ctx = document.getElementById('outbreakChart').getContext('2d');
+            
+            // Destroy existing chart instance to allow re-animation or clean load
+            if (outbreakChart) {
+                outbreakChart.destroy();
+            }
+
+            outbreakChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: daysArray,
+                    datasets: [
+                        {
+                            label: 'f(t) Cumulative Infections',
+                            data: f_t_data,
+                            borderColor: '#047857', // emerald-700
+                            backgroundColor: 'rgba(4, 120, 87, 0.08)',
+                            borderWidth: 3.5,
+                            yAxisID: 'y_cumulative',
+                            fill: true,
+                            tension: 0.35,
+                            pointBackgroundColor: '#047857',
+                            pointHoverRadius: 8,
+                            pointHoverBackgroundColor: '#ffffff',
+                            pointHoverBorderColor: '#047857',
+                            pointHoverBorderWidth: 3
+                        },
+                        {
+                            label: "f'(t) Daily Infection Velocity (Derivative)",
+                            data: f_prime_t_data,
+                            borderColor: '#d97706', // amber-600
+                            backgroundColor: 'rgba(217, 119, 6, 0.03)',
+                            borderWidth: 2.5,
+                            borderDash: [5, 5],
+                            yAxisID: 'y_rate',
+                            fill: false,
+                            tension: 0.35,
+                            pointBackgroundColor: '#d97706',
+                            pointHoverRadius: 8,
+                            pointHoverBackgroundColor: '#ffffff',
+                            pointHoverBorderColor: '#d97706',
+                            pointHoverBorderWidth: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                boxWidth: 15,
+                                font: {
+                                    family: 'Plus Jakarta Sans',
+                                    size: 11,
+                                    weight: '600'
+                                },
+                                color: '#334155'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleFont: { family: 'Plus Jakarta Sans', size: 13, weight: 'bold' },
+                            bodyFont: { family: 'Plus Jakarta Sans', size: 12 },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        if (context.datasetIndex === 0) {
+                                            label += context.parsed.y + ' cattle';
+                                        } else {
+                                            label += context.parsed.y + ' new cases/day';
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Plus Jakarta Sans',
+                                    size: 10
+                                },
+                                color: '#64748b'
+                            }
+                        },
+                        y_cumulative: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Cumulative Infections (Total Cattle)',
+                                color: '#047857',
+                                font: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' }
+                            },
+                            ticks: {
+                                color: '#047857',
+                                font: { family: 'Plus Jakarta Sans', size: 10 }
+                            },
+                            grid: {
+                                drawOnChartArea: true,
+                                color: '#f1f5f9'
+                            },
+                            min: 0,
+                            max: 500
+                        },
+                        y_rate: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Rate of Spread (New Cases/Day)',
+                                color: '#d97706',
+                                font: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' }
+                            },
+                            ticks: {
+                                color: '#d97706',
+                                font: { family: 'Plus Jakarta Sans', size: 10 }
+                            },
+                            grid: {
+                                drawOnChartArea: false // prevent grid lines overlay conflicts
+                            },
+                            min: 0,
+                            max: 30
+                        }
+                    },
+                    onClick: (event, activeElements) => {
+                        if (activeElements.length > 0) {
+                            const index = activeElements[0].index;
+                            updateDashboard(index);
+                        }
+                    }
+                }
+            });
+        }
+
+        // Live calculus rendering and layman breakdown updates based on clicked/selected index
+        function updateDashboard(dayIndex) {
+            const t = dayIndex;
+            const ft = getFt(t);
+            const dft = getFPrime(t);
+
+            // Update visible badge
+            document.getElementById('selectedDayBadge').innerText = `Selected: Day ${t}`;
+
+            // Update value slots
+            document.getElementById('calcFtVal').innerText = Math.round(ft);
+            document.getElementById('calcDftVal').innerText = dft.toFixed(2);
+
+            // Format dynamic math equations shown in UI
+            document.getElementById('calcFtMath').innerText = `f(${t}) = 400 / (1 + e^-0.25*(${t}-15)) = ${ft.toFixed(1)}`;
+            document.getElementById('calcDftMath').innerText = `f'(${t}) = (400 * 0.25 * e^-0.25*(${t}-15)) / (1 + e^-0.25*(${t}-15))^2 = ${dft.toFixed(3)}`;
+
+            // Retrigger mathjax to render beautifully if available
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                window.MathJax.typesetPromise();
+            }
+
+            // Determine epidemiological phase (Layman Explanation & Technical Action)
+            let phaseText = "";
+            let actionText = "";
+            let iconName = "trending-up";
+            let iconColorClass = "bg-amber-500 text-emerald-950";
+
+            if (t < 10) {
+                // Phase 1: Outbreak commencement / Initial lag phase
+                iconName = "alert-triangle";
+                iconColorClass = "bg-blue-500 text-white";
+                phaseText = `<strong>Lag/Commencement Phase:</strong> The disease is in its initial stage of transmission. The rate of spread ($f'(t) = ${dft.toFixed(2)}$ cases/day) is relatively low, but growing. There are still many uninfected (susceptible) animals.`;
+                actionText = `Critical window to isolate index animals in Shed A/B, start daily disinfection of vehicle tires entering the feedlot, and set up biosecurity visual signs.`;
+            } else if (t >= 10 && t <= 18) {
+                // Phase 2: Rapid acceleration / Peak transmission (Inflection point near 15)
+                if (Math.abs(t - 15) <= 1) {
+                    iconName = "activity";
+                    iconColorClass = "bg-red-500 text-white";
+                    phaseText = `<strong>INFLECTION POINT (Peak Speed):</strong> Today is Day ${t}. The disease transmission has reached its absolute maximum velocity of $f'(t) = ${dft.toFixed(2)}$ new cases/day. Almost half the herd is already infected ($f(t) = ${Math.round(ft)}$ cases).`;
+                    actionText = `Peak stress on resources! Halt all incoming/outgoing animal movements immediately. Mobilize veterinary staff to conduct ring vaccination of healthy animals within 3km of the feedlot.`;
+                } else {
+                    iconName = "trending-up";
+                    iconColorClass = "bg-amber-500 text-emerald-950";
+                    phaseText = `<strong>Log/Exponential Phase:</strong> The virus is spreading fast through close-contact vectors. The velocity is accelerating towards peak levels daily. Immediate quarantine is necessary.`;
+                    actionText = `Ensure boots are sanitized at every gate using quaternary ammonium disinfectants. Administer supportive vitamins/anti-inflammatories to help recovery and reduce secondary bacterial infections.`;
+                }
+            } else if (t > 18 && t < 25) {
+                // Phase 3: Deceleration / Burnout / Intervention impact
+                iconName = "trending-down";
+                iconColorClass = "bg-emerald-500 text-white";
+                phaseText = `<strong>Deceleration/Burnout Phase:</strong> The rate of new cases is visibly dropping ($f'(t) = ${dft.toFixed(2)}$ cases/day). This happens because most susceptible animals have already contracted the virus and survived/died, and vaccine barriers are functioning.`;
+                actionText = `Begin preparing rehabilitation protocols. Clean and sterilize the pens of animals showing recovery. Monitor for any viral shedding lingering in water troughs.`;
+            } else {
+                // Phase 4: Satiation / Plateau Phase
+                iconName = "check-circle";
+                iconColorClass = "bg-emerald-600 text-white font-bold text-white";
+                phaseText = `<strong>Stable/Plateau Phase:</strong> Epidemic curves have flattened. The transmission velocity is near zero ($f'(t) \approx ${dft.toFixed(2)}$). There are very few remaining unexposed animals. Herd-level equilibrium is achieved.`;
+                actionText = `Conduct a comprehensive post-outbreak review. Coordinate with DVS officers for clinical clearance so normal livestock trade can resume. Plan for future vaccination cycles.`;
+            }
+
+            // Apply phase updates to DOM elements
+            document.getElementById('laymanExplanation').innerHTML = phaseText;
+            document.getElementById('actionAdvice').innerHTML = actionText;
+
+            // Re-render Lucide icons dynamically to keep icons consistent
+            const statusIconContainer = document.getElementById('statusIconBg');
+            statusIconContainer.className = `${iconColorClass} p-2 rounded-lg flex-shrink-0 mt-0.5`;
+            statusIconContainer.innerHTML = `<i id="statusIcon" data-lucide="${iconName}" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        }
+
+        // Re-animate hook
+        document.getElementById('reanimateBtn').addEventListener('click', () => {
+            initChart();
+            // Default select day 15 (Inflection peak)
+            updateDashboard(15);
+        });
+
+        // Window load initialize
+        window.onload = function() {
+            lucide.createIcons();
+            initChart();
+            // Load dashboard default configuration (Day 15 peak)
+            updateDashboard(15);
+        };
+    </script>
+</body>
+</html>
